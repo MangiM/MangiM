@@ -17,7 +17,7 @@ Then open http://localhost:8080.
 - `site.js`: motion layer (neural-network hero canvas, text decode, scroll reveals and scroll-linked effects, magnetic buttons, 3D photo tilt, cursor spotlights). The page reads fully without it, and motion switches off for visitors who set reduced motion.
 - `404.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`
 - `assets/og.png`: link-preview image (1200×630)
-- `assets/collaboration*.webp`: hero photo (AI-generated in Figma, recreating the ChatGPT prototype's image)
+- `assets/collaboration*.webp`: hero photo (the original image from the ChatGPT prototype)
 
 ## Before launch
 

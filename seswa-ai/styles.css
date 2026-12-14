@@ -103,7 +103,7 @@ h1 em{font-style:normal;color:var(--lime);text-shadow:0 0 40px rgba(200,241,105,
 .hero-art::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
 .hero-art:hover::before,.hero-art:hover::after{width:64px;height:64px}
 .pic{display:block;width:100%;height:100%;overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;transform:scale(1.07) translate(var(--px,0px),var(--py,0px));transition:transform .6s var(--ease)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:62% 55%;transform:scale(1.07) translate(var(--px,0px),var(--py,0px));transition:transform .6s var(--ease)}
 .scan{position:absolute;inset:clamp(8px,1.1vw,14px);overflow:hidden;pointer-events:none}
 .scan::before{content:"";position:absolute;left:0;right:0;height:28%;top:0;background:linear-gradient(180deg,transparent,rgba(200,241,105,.14) 85%,rgba(200,241,105,.5) 100%);transform:translateY(-110%);animation:scan 5.5s cubic-bezier(.5,0,.5,1) 1.4s infinite}
 @keyframes scan{0%{transform:translateY(-110%)}60%,100%{transform:translateY(400%)}}
