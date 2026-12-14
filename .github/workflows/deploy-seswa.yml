@@ -1,0 +1,47 @@
+name: Deploy seswa.ai
+
+# Publishes the seswa-ai/ folder to the DirectAdmin hosting over FTPS
+# whenever a change to it lands on main. Can also be run by hand from
+# the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ["seswa-ai/**", ".github/workflows/deploy-seswa.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-seswa
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://seswa.ai
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload changed files to seswa.ai
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./seswa-ai/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            README.md
+
+      - name: Check the live site responds
+        run: |
+          sleep 5
+          code=$(curl -s -o /dev/null -w "%{http_code}" https://seswa.ai/)
+          echo "seswa.ai returned $code"
+          test "$code" = "200"

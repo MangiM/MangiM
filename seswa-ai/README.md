@@ -19,7 +19,16 @@ Then open http://localhost:8080.
 - `assets/og.jpg`: link-preview image (1200×630)
 - `assets/collaboration*.webp`: hero photo (the original image from the ChatGPT prototype)
 
-## Before launch
+## Deploying
 
-- Create the `hello@seswa.ai` mailbox the contact links point to.
-- Deploy to any static host (Cloudflare Pages, Netlify, Vercel, GitHub Pages) and point seswa.ai at it.
+Changes go live automatically. `.github/workflows/deploy-seswa.yml` uploads this folder to the DirectAdmin hosting over FTPS whenever a change to `seswa-ai/` is merged into `main`. Only changed files are sent; the action keeps a small `.ftp-deploy-sync-state.json` on the server to track what's there.
+
+It needs these repository secrets (Settings → Secrets and variables → Actions):
+
+- `FTP_SERVER`: the FTP host shown in DirectAdmin's FTP Management
+- `FTP_USERNAME`: a dedicated FTP account limited to `domains/seswa.ai/public_html`
+- `FTP_PASSWORD`: that account's password
+
+Optional repository variable `FTP_SERVER_DIR` (default `./`): set it to `domains/seswa.ai/public_html/` only if the FTP account opens at the hosting account's home folder rather than in `public_html`.
+
+To redeploy without a change, run the workflow from the Actions tab.
