@@ -16,9 +16,9 @@ Then open http://localhost:8080.
 - `styles.css`: all styles, self-hosted fonts in `assets/fonts`
 - `404.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`
 - `assets/og.png`: link-preview image (1200×630)
+- `assets/collaboration*.webp`: hero photo (AI-generated in Figma, recreating the ChatGPT prototype's image)
 
 ## Before launch
 
-- Add `assets/collaboration.webp`, the hero photo. Until it exists the hero shows a drawn landscape.
 - Create the `hello@seswa.ai` mailbox the contact links point to.
 - Deploy to any static host (Cloudflare Pages, Netlify, Vercel, GitHub Pages) and point seswa.ai at it.
