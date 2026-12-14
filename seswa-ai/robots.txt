@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seswa.ai/sitemap.xml
